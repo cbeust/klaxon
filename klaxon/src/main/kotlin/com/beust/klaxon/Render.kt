@@ -1,6 +1,8 @@
 package com.beust.klaxon
 
 import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
+import java.util.Locale
 
 object Render {
     tailrec fun renderValue(v: Any?, result: Appendable, prettyPrint: Boolean, canonical: Boolean, level: Int) {
@@ -66,6 +68,8 @@ object Render {
                     c in '\u007F'..'\u009F' ||
                     c in '\u2000'..'\u20FF'
 
-    private val decimalFormat = DecimalFormat("0.0####E0;-0.0####E0")
+    // JSON requires '.' as the decimal separator, so the symbols must not depend
+    // on the default locale (which uses ',' in e.g. German or Spanish).
+    private val decimalFormat = DecimalFormat("0.0####E0;-0.0####E0", DecimalFormatSymbols(Locale.ROOT))
 }
 
